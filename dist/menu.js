@@ -1,5 +1,6 @@
 'use strict';
 const data=window.MARISKITO_MENU, by=id=>document.getElementById(id);
+const spanishPageTitle=document.title;
 const words={
 es:{skip:'Ir a la carta',title:'Carta digital',intro:'Pescados, mariscos y los clásicos de Mariskito.',see:'Ver la carta',contact:'Consultar por WhatsApp',menu:'MENÚ',choose:'¿Qué se te antoja?',currency:'Precios en pesos argentinos',search:'Buscar un plato o bebida',map:'Cómo llegar',sauce:'Salsas para acompañar la pasta',included:'Incluida',empty:'No encontramos resultados. Probá con otro nombre.',count:'resultados',categories:'Categorías'},
 en:{skip:'Skip to the menu',title:'Our menu',intro:'Fish, seafood and Mariskito favourites.',see:'Browse the menu',contact:'Contact us on WhatsApp',menu:'MENU',choose:'What are you in the mood for?',currency:'Prices in Argentine pesos',search:'Search food and drinks',map:'Get directions',sauce:'Choose a sauce for your pasta',included:'Included',empty:'No results. Try a different search.',count:'results',categories:'Categories'}};
@@ -12,7 +13,7 @@ function title(g){return lang==='en'?g.en:g.name}
 function hit(r,g,q){return q.split(/\s+/).every(w=>fold([r.name,r.en,g.name,g.en].join(' ')).includes(w))}
 function row(it,sauce=false){const li=el('li','row');li.append(el('span','name',lang==='en'?it.en:it.name),el('span','price',sauce?(it.price?'＋ '+money(it.price):words[lang].included):money(it.price)));return li}
 function render(){
- const w=words[lang];document.documentElement.lang=lang==='en'?'en':'es-AR';document.title=lang==='en'?'Mariskito · Menu':'Mariskito · Carta digital';
+ const w=words[lang];document.documentElement.lang=lang==='en'?'en':'es-AR';document.title=lang==='en'?'Mariskito Max | Fish and seafood in Puerto Madryn':spanishPageTitle;
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=w[n.dataset.t]);
  const l=by('lang');l.textContent=lang==='en'?'ES':'EN';l.setAttribute('aria-label',lang==='en'?'Ver carta en español':'Read the menu in English');
  const input=by('search');input.placeholder=w.search;
